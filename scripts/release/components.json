@@ -105,7 +105,7 @@
   {
     "name": "Garage (S3 local des sauvegardes)",
     "file": "infra/local/compose.backup-s3.yaml",
-    "pattern": "dxflrs/garage:v(d+.d+.d+)",
+    "pattern": "dxflrs/garage:v(\\d+\\.\\d+\\.\\d+)",
     "source": "dockerhub:dxflrs/garage",
     "by": "dependabot"
   }
