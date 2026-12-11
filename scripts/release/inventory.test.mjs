@@ -75,3 +75,19 @@ test("takes the highest release tag from Docker Hub, ignoring commit tags", () =
   );
   assert.equal(latestTag([{ name: "dev", last_updated: "x" }]), undefined);
 });
+
+test("every pinned component is found in its file", async () => {
+  const { readFileSync } = await import("node:fs");
+  const components = JSON.parse(
+    readFileSync(new URL("./components.json", import.meta.url), "utf8"),
+  );
+  const root = new URL("../../", import.meta.url);
+  for (const component of components.filter((item) => item.file)) {
+    const text = readFileSync(new URL(component.file, root), "utf8");
+    assert.match(
+      text,
+      new RegExp(component.pattern, "m"),
+      `${component.name}: pattern not found in ${component.file}`,
+    );
+  }
+});
