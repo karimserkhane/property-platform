@@ -266,6 +266,21 @@ def object_mismatches(cursor, mirror: Path, describe=None) -> tuple[dict, list[s
     return summary, mismatches
 
 
+def drop_scratch(admin, name: str) -> None:
+    """Drop a throwaway database, even while autovacuum works in it.
+
+    A45: `WITH (FORCE)` must be allowed to terminate every backend of the database, and
+    a role without superuser rights may not terminate an autovacuum worker (measured on
+    PostgreSQL 18 with the real rows). A plain DROP DATABASE stops autovacuum workers
+    itself, so it is the fallback once our own connections are closed.
+    """
+    identifier = sql.Identifier(name)
+    try:
+        admin.execute(sql.SQL("DROP DATABASE IF EXISTS {} WITH (FORCE)").format(identifier))
+    except psycopg.errors.InsufficientPrivilege:
+        admin.execute(sql.SQL("DROP DATABASE IF EXISTS {}").format(identifier))
+
+
 def restore_check(
     url: str | None = None,
     name: str | None = None,
@@ -338,9 +353,7 @@ def restore_check(
                 )
     finally:
         with psycopg.connect(url, autocommit=True) as admin:
-            admin.execute(
-                sql.SQL("DROP DATABASE IF EXISTS {} WITH (FORCE)").format(sql.Identifier(scratch))
-            )
+            drop_scratch(admin, scratch)
     mismatches = compare_counts(manifest["tables"], counts) + object_problems
     return {
         "name": name,
