@@ -49,9 +49,10 @@ Priorité : 1 = d'abord. Une tâche est prenable si son statut est `todo`, si to
 | [A41](A41.md) | A | Plusieurs agents en parallèle : tableau généré et réservation atomique | 1 | — | non | done | claude |
 | [A42](A42.md) | A | Cycle de mises à jour de toutes les applications et de tous les outils | 1 | — | non | done | claude |
 | [A43](A43.md) | A | Déploiement scripté, version étiquetée et retour arrière | 2 | A42 | non | in-progress | claude |
-| [A44](A44.md) | A | Files Prefect qui ne tournent plus à vide | 2 | A26 | non | in-progress | claude |
+| [A44](A44.md) | A | Files Prefect qui ne tournent plus à vide | 2 | A26 | non | done | claude |
 | [A45](A45.md) | A | Rôles PostgreSQL séparés et base d'essai par agent | 2 | — | non | todo | unassigned |
 | [A46](A46.md) | A | Réglages PostgreSQL et place disque | 3 | — | non | todo | unassigned |
+| [A47](A47.md) | A | Passer la base à PostGIS 3.7 | 2 | A03 | non | todo | unassigned |
 | [B01](B01.md) | B | Qualifier l'accès au registre des projets ADREC | 1 | — | si ambiguïté | done | claude |
 | [B02](B02.md) | B | Modèle et collecte de la vérification de projet | 1 | B01, A01 | non | done | claude |
 | [B03](B03.md) | B | Historique de livraison des promoteurs | 1 | A01 | non | done | claude |
@@ -60,12 +61,13 @@ Priorité : 1 = d'abord. Une tâche est prenable si son statut est `todo`, si to
 | [B06](B06.md) | B | Indice d'activité de chantier par satellite | 2 | A02 | non (décidée le 26/10 : option 3) | done | claude |
 | [B07](B07.md) | B | Signal d'activité satellite sur la fiche projet | 2 | B06 | non | done | claude |
 | [B08](B08.md) | B | Liens de vérification officielle DARI des projets enregistrés | 1 | B02 | non (décidée le 03/11 : consultation par un agent) | done | claude |
-| [B09](B09.md) | B | Liens de parcelle relus des projets sur plan | 2 | B06, A02 | non | todo | unassigned |
-| [B10](B10.md) | B | Qualifier les permis de construire et QR de chantier d'Abu Dhabi | 2 | — | si ambiguïté | todo | unassigned |
+| [B09](B09.md) | B | Liens de parcelle relus des projets sur plan | 2 | B06, A02 | non | done | claude |
+| [B10](B10.md) | B | Qualifier les permis de construire et QR de chantier d'Abu Dhabi | 2 | — | si ambiguïté | done | claude |
 | [B11](B11.md) | B | Frise d'avancement d'un projet sur sa fiche | 2 | B05, B07, B03 | non | todo | unassigned |
 | [B12](B12.md) | B | Complétude du dossier et nature de chaque valeur affichée | 2 | B05 | non | todo | unassigned |
 | [B13](B13.md) | B | Démonstration sur téléphone et essais avec cinq utilisateurs cibles | 3 | B05 | non (décidée le 07/11 : protocole ; recrutement par Karim) | todo | unassigned |
 | [B14](B14.md) | B | Avant d'ouvrir le site : sources autorisées pour les projets qui dépendent de sites interdits | 3 | A22 | non | todo | unassigned |
+| [B15](B15.md) | B | Permis de chantier saisis depuis un QR scanné par Karim | 2 | B10 | Karim scanne le QR d'un chantier de Reem ou Saadiyat et note l'adresse obtenue dans ce journal ; un agent ne peut pas l'obtenir seul. | todo | unassigned |
 | [C01](C01.md) | C | Prix observés contre prix demandés | 2 | A01 | non (décidée le 28/10 : découpage vers C03) | done | claude |
 | [C02](C02.md) | C | Simulateur d'échéancier et coût total | 2 | B02 | non (décidée le 28/10 : découpage vers C04, C05) | done | claude |
 | [C03](C03.md) | C | Prix demandés d'annonces à permis Madhmoun vérifié | 2 | C01, A19 | non (décidée le 08/11 : collecte libre, droits enregistrés) | todo | unassigned |
