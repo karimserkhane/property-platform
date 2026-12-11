@@ -52,6 +52,7 @@ Priorité : 1 = d'abord. Une tâche est prenable si son statut est `todo`, si to
 | [A44](A44.md) | A | Files Prefect qui ne tournent plus à vide | 2 | A26 | non | done | claude |
 | [A45](A45.md) | A | Rôles PostgreSQL séparés et base d'essai par agent | 2 | — | non | todo | unassigned |
 | [A46](A46.md) | A | Réglages PostgreSQL et place disque | 3 | — | non | todo | unassigned |
+| [A47](A47.md) | A | Passer la base à PostGIS 3.7 | 2 | A03 | non | todo | unassigned |
 | [B01](B01.md) | B | Qualifier l'accès au registre des projets ADREC | 1 | — | si ambiguïté | done | claude |
 | [B02](B02.md) | B | Modèle et collecte de la vérification de projet | 1 | B01, A01 | non | done | claude |
 | [B03](B03.md) | B | Historique de livraison des promoteurs | 1 | A01 | non | done | claude |
