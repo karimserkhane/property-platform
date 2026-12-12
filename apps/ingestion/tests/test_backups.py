@@ -226,3 +226,30 @@ def test_object_mismatch_lines_are_capped_but_counted(tmp_path, monkeypatch):
     assert summary["local"] == 5
     assert mismatches[-1] == "3 more object mismatches"
     assert len(mismatches) == 3
+
+
+class DropAdmin:
+    def __init__(self, refuse_force):
+        self.refuse_force = refuse_force
+        self.statements = []
+
+    def execute(self, query):
+        text = query.as_string(None)
+        self.statements.append(text)
+        if self.refuse_force and "FORCE" in text:
+            raise backups.psycopg.errors.InsufficientPrivilege("permission denied")
+
+
+def test_scratch_drop_is_forced_when_the_role_may_terminate_every_backend():
+    admin = DropAdmin(refuse_force=False)
+    backups.drop_scratch(admin, "restore_check_20261212000000")
+    assert admin.statements == [
+        'DROP DATABASE IF EXISTS "restore_check_20261212000000" WITH (FORCE)'
+    ]
+
+
+def test_scratch_drop_falls_back_when_autovacuum_cannot_be_terminated():
+    admin = DropAdmin(refuse_force=True)
+    backups.drop_scratch(admin, "restore_check_20261212000000")
+    assert admin.statements[-1] == 'DROP DATABASE IF EXISTS "restore_check_20261212000000"'
+    assert len(admin.statements) == 2
