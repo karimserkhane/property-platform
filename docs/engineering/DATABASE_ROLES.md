@@ -105,7 +105,21 @@ Serveur PostGIS jetable (même image figée, données en mémoire, réseau inter
 
 Le conteneur et son réseau ont été supprimés ensuite.
 
+## Essai avec les vraies lignes (12 décembre 2026)
+
+Serveur PostGIS jetable sur disque (même image figée, réseau interne sans sortie, volume anonyme supprimé avec le conteneur), jamais sur la base partagée. Décision déléguée par Karim : l'essai coûte quelques Go au disque de Docker, qui ne rétrécit pas seul, alors que le PC avait 168 Go libres ; attendre la bascule aurait fait découvrir les écarts sur le serveur partagé.
+
+- Sauvegarde réelle du 11 décembre (21 h 30 UTC, 732 Mo) restaurée par le super-utilisateur dans une base créée depuis `template0` : 3,1 Go, 3 min 56 ;
+- `roles --yes`, puis `ownership --yes` deux fois : 70 objets métier à `pp_app`, 0 restant, 3 objets de PostGIS inchangés ;
+- sous `pp_app`, image de l'ingestion et code de la branche : `restore_check` de la sauvegarde réelle **vert** en 4 min 07 (58 tables, 3 005 955 lignes, 2 985 objets vérifiés par taille et SHA-256, 1,28 Go), base jetable supprimée ;
+- sous `pp_app` : `create_backup` vert en 2 min 30 (dump de 732 Mo, 58 tables, comptes identiques à ceux du manifeste réel).
+
+**Écart trouvé et corrigé.** Au premier passage, la restauration était bonne mais la suppression de la base jetable a échoué : `DROP DATABASE … WITH (FORCE)` doit pouvoir terminer toutes les sessions de la base, et un rôle sans super-utilisateur ne peut pas terminer un processus d'autovacuum (`permission denied to terminate process`). `restore-check` retombe désormais sur un `DROP DATABASE` simple, qui arrête lui-même l'autovacuum (`drop_scratch`). `rebuild-check` faisait déjà un `DROP DATABASE` simple. Plutôt que de donner `pg_signal_backend` à `pp_app` (qui pourrait alors couper les sessions des agents), le code s'adapte : option écartée.
+
+- sous `pp_app`, même conteneur : `rebuild_check` **vert** en 1 h 44 (export des captures, base `rebuild_check_*` créée depuis `template_postgis` et migrée par `pp_app`, 5 152 étapes rejouées, 58 tables, 0 étape en échec ou divergente, `ok: True`), base supprimée par le `DROP DATABASE` simple du contrôle.
+
+Le serveur jetable, son réseau et les fichiers de l'essai (dump, paquet de captures, mots de passe d'essai) ont été supprimés ensuite ; aucune base `restore_check_*` ni `rebuild_check_*` n'est restée.
+
 ## Reste à faire (A45)
 
-1. **Avec les lignes** : `restore-check` et `rebuild-check` complets sous `pp_app` sur les vraies données, dans un serveur jetable sur disque (quelques Go du disque de Docker, qui ne rétrécit pas : à faire avec Karim ou au moment de la bascule).
-2. **Après fusion, avec Karim** : `roles --yes` puis `ownership --yes` sur le serveur partagé, mot de passe de `pp_app` dans les secrets du déploiement, bascule des fichiers Compose de l'API et de l'ingestion vers `pp_app`, puis `restore-check` et `rebuild-check` réels.
+1. **Après fusion, avec Karim** : `roles --yes` puis `ownership --yes` sur le serveur partagé, mot de passe de `pp_app` dans les secrets du déploiement, bascule des fichiers Compose de l'API et de l'ingestion vers `pp_app`, puis `restore-check` et `rebuild-check` réels.
