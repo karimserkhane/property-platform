@@ -25,7 +25,7 @@ La demande de mise à jour porte sur les dernières versions stables des outils 
 | openapi-typescript | 7.13.0 | Déjà dernière version stable vérifiée |
 | Python | 3.14.10 | Version compatible Django la plus récente ; .python-version, CI et image API ; correctif de sécurité de 3.14.8 (A40) |
 | uv | 0.13.7 | Images API, ingestion et contrôles, CI ; connaît Python 3.14.10, ce qui retire `setup-python` de la CI (13 novembre 2026) |
-| Django | 6.1.2 | Mise à jour du framework, désormais hors branche 5.2 LTS |
+| Django | 6.1.4 | Mise à jour du framework, désormais hors branche 5.2 LTS ; 6.1.4 corrige une injection SQL critique (GHSA-c7wh-8726-4mmj) |
 | Django Ninja | 1.7.1 | Dernière version stable vérifiée |
 | dj-database-url | 3.1.2 | Dernière version stable vérifiée |
 | psycopg / psycopg-binary | 3.3.6 | Dernière version stable vérifiée |
