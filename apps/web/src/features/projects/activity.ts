@@ -3,6 +3,7 @@ import type { components } from "@property-platform/contracts";
 export type ProjectActivity =
   components["schemas"]["ProjectConstructionActivityResponse"];
 export type ActivityParcel = ProjectActivity["parcels"][number];
+export type ActivityMeasurement = ActivityParcel["latest"];
 export type ActivityLabels = Record<
   keyof typeof import("../../../messages/en.json").Activity,
   string
@@ -22,7 +23,10 @@ const basisKeys = {
 
 /** What can be said about a parcel; an unknown status or level says nothing. */
 export function activityState(parcel: ActivityParcel) {
-  const latest = parcel.latest;
+  return measurementState(parcel.latest);
+}
+
+function measurementState(latest: ActivityMeasurement) {
   if (latest.status === "insufficient_clear_pixels" && latest.level === null)
     return { kind: "insufficient", latest } as const;
   if (
@@ -60,3 +64,19 @@ export function describedParcels(activity: ProjectActivity) {
     (parcel) => activityState(parcel) && activityBasisKey(parcel),
   );
 }
+
+/** Every measured scene pair of the described parcels; an unmeasurable pair is no signal. */
+export function satelliteSignals(activity: ProjectActivity) {
+  return describedParcels(activity).flatMap((parcel) => {
+    const basis = activityBasisKey(parcel);
+    if (!basis) return [];
+    return [parcel.latest, ...parcel.earlier].flatMap((item) => {
+      const state = measurementState(item);
+      return state?.kind === "measured"
+        ? [{ parcel, basis, level: state.level, measurement: state.latest }]
+        : [];
+    });
+  });
+}
+
+export type SatelliteSignal = ReturnType<typeof satelliteSignals>[number];

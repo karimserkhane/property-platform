@@ -13,6 +13,7 @@ import type { ObservedSalesLabels } from "@/features/projects/observed-sales";
 import type { RetentionLabels } from "@/features/projects/retention";
 import type { ScheduleLabels } from "@/features/projects/schedule-form";
 import { readProject } from "@/features/projects/server";
+import type { TimelineLabels } from "@/features/projects/timeline-events";
 import type { ProjectLabels } from "@/features/projects/types";
 import type { VerificationLabels } from "@/features/projects/verification";
 import { isLocale } from "@/i18n/locales";
@@ -115,6 +116,13 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       scheduleText(key as keyof typeof english.Schedule),
     ]),
   ) as ScheduleLabels;
+  const timelineText = await getTranslations({ locale, namespace: "Timeline" });
+  const timelineLabels = Object.fromEntries(
+    Object.keys(english.Timeline).map((key) => [
+      key,
+      timelineText(key as keyof typeof english.Timeline),
+    ]),
+  ) as TimelineLabels;
   const useLabels = Object.fromEntries(
     Object.keys(english.Use).map((key) => [
       key,
@@ -138,6 +146,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       observedSalesLabels={observedSalesLabels}
       deliveryLabels={deliveryLabels}
       scheduleLabels={scheduleLabels}
+      timelineLabels={timelineLabels}
       neighbourhood={
         area ? (
           <ProjectNeighbourhood

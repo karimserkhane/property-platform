@@ -1,6 +1,7 @@
 """Satellite ground-change signal on the project sheet, read from stored measurements (B07)."""
 
 import os
+from datetime import UTC, datetime
 
 import pytest
 from django.utils import timezone
@@ -10,6 +11,7 @@ if os.environ.get("PROPERTY_PLATFORM_TEST_POSTGIS") != "1":
 
 from test_construction_activity_postgis import (  # noqa: E402
     MEASURED,
+    capture,
     finished_run,
     linked,  # noqa: F401
     reviewed,
@@ -53,6 +55,37 @@ def test_the_latest_measurement_is_a_level_and_never_a_share(linked):  # noqa: F
     assert latest["after_window"]["url"].startswith("https://sentinel-cogs.example/")
     assert parcel["area_m2"] == 11_000
     assert not {"changed_share", "changed_pixels", "median_difference"} & set(latest)
+    assert parcel["earlier"] == []
+
+
+def test_earlier_scene_pairs_stay_readable_once_each_newest_first(linked):  # noqa: F811
+    days = [datetime(2026, month, 4, 6, 50, tzinfo=UTC) for month in (10, 11, 12)]
+    measure(linked)
+    for before, after in ((days[0], days[1]), (days[1], days[2])):
+        run = finished_run("sentinel-activity:al-reem-island")
+        pair = [
+            {
+                "scene": {
+                    "scene_id": f"S2C_40RBN_{day:%Y%m%d}_0_L2A",
+                    "acquired_at": day,
+                    "tile": "MGRS-40RBN",
+                },
+                "capture": capture(run, f"https://sentinel-cogs.example/{day:%Y%m%d}"),
+            }
+            for day in (before, after)
+        ]
+        activity_import.record_measurement(
+            run=run,
+            target=reviewed(linked),
+            before=pair[0],
+            after=pair[1],
+            result=MEASURED | {"level": "low", "changed_share": 0.05, "changed_pixels": 5},
+        )
+    [parcel] = project_activity(linked.project)["parcels"]
+    assert parcel["latest"]["after_acquired_at"] == days[2]
+    assert [row["after_acquired_at"] for row in parcel["earlier"]] == [days[1], days[0]]
+    assert [row["level"] for row in parcel["earlier"]] == ["low", "high"]
+    assert not {"changed_share", "changed_pixels"} & set(parcel["earlier"][0])
 
 
 def test_an_unmeasurable_pair_is_said_without_a_level(linked):  # noqa: F811

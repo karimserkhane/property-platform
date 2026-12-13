@@ -604,6 +604,17 @@
     "source": "Quelle",
     "attribution": "Enthält veränderte Copernicus-Sentinel-Daten."
   },
+  "Timeline": {
+    "title": "Zeitachse des Baufortschritts",
+    "short": "Zeitachse",
+    "intro": "Datierte Punkte aus den erfassten Quellen, vom ältesten zum neuesten: was angekündigt, was dem Register gemeldet wurde und was Satellitenbilder zeigen. Jeder Punkt öffnet seinen Beleg.",
+    "natureAnnounced": "Angekündigt",
+    "natureDeclared": "Gemeldet",
+    "natureObserved": "Beobachtet",
+    "missing": "In den erfassten Quellen nicht enthalten:",
+    "empty": "Noch kein datierter Punkt für dieses Projekt: Die erfassten Quellen nennen weder eine angekündigte Übergabe noch gemeldeten Fortschritt, ein Satellitensignal oder eine Fertigstellung.",
+    "limits": "Die Daten sind die einer Abfrage, einer Inspektion oder eines Bildes. Eine Lücke bedeutet, dass nichts erfasst wurde, nicht, dass auf der Baustelle nichts geschah."
+  },
   "Schedule": {
     "title": "Zahlungsplan-Simulator",
     "intro": "Geben Sie den Preis und den Zahlungsplan aus dem Angebot oder Vertrag des Bauträgers ein. Nichts ist vorausgefüllt: Die Plattform hat für dieses Projekt keinen belegten Plan und keine belegten Gebühren.",

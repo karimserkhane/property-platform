@@ -604,6 +604,17 @@
     "source": "Source",
     "attribution": "Contient des données Copernicus Sentinel modifiées."
   },
+  "Timeline": {
+    "title": "Frise d'avancement",
+    "short": "Frise",
+    "intro": "Points datés des sources collectées, du plus ancien au plus récent : ce qui a été annoncé, ce qui a été déclaré au registre et ce que montrent les images satellite. Chaque point ouvre sa preuve.",
+    "natureAnnounced": "Annoncé",
+    "natureDeclared": "Déclaré",
+    "natureObserved": "Observé",
+    "missing": "Absent des sources collectées :",
+    "empty": "Aucun point daté pour ce projet : les sources collectées ne donnent ni livraison annoncée, ni avancement déclaré, ni signal satellite, ni achèvement.",
+    "limits": "Les dates sont celles d'une lecture, d'une inspection ou d'une image. Un vide signifie que rien n'a été collecté, pas qu'il ne s'est rien passé sur le chantier."
+  },
   "Schedule": {
     "title": "Simulateur d'échéancier",
     "intro": "Saisissez le prix et le plan de paiement de l'offre ou du contrat du promoteur. Rien n'est prérempli : la plateforme n'a ni plan ni frais sourcé pour ce projet.",

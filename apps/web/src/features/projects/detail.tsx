@@ -31,6 +31,8 @@ import styles from "./project.module.css";
 import { ProjectComponents, ProjectParent } from "./relations";
 import { formatPercent, type RetentionLabels } from "./retention";
 import { declaredReadings, type ScheduleLabels } from "./schedule-form";
+import { ProjectTimelineSection } from "./timeline";
+import type { TimelineLabels } from "./timeline-events";
 import type { ProjectDetail, ProjectLabels } from "./types";
 import type { VerificationLabels } from "./verification";
 import { ProjectVerificationSection } from "./verification-sheet";
@@ -54,6 +56,7 @@ export function ProjectDetailView({
   observedSalesLabels,
   deliveryLabels,
   scheduleLabels,
+  timelineLabels,
   neighbourhood,
 }: {
   project: ProjectDetail;
@@ -65,6 +68,7 @@ export function ProjectDetailView({
   observedSalesLabels: ObservedSalesLabels;
   deliveryLabels: DeliveryLabels;
   scheduleLabels: ScheduleLabels;
+  timelineLabels: TimelineLabels;
   neighbourhood?: ReactNode;
 }) {
   const territory = navigation.territories.find(
@@ -101,6 +105,7 @@ export function ProjectDetailView({
   };
   const sections = [
     ["project-overview", labels.overview],
+    ["project-timeline", timelineLabels.short],
     ...(project.verification
       ? [["project-verification", verificationLabels.title]]
       : []),
@@ -275,6 +280,15 @@ export function ProjectDetailView({
               )}
             </div>
           </section>
+          <ProjectTimelineSection
+            project={project}
+            locale={locale}
+            labels={timelineLabels}
+            deliveryLabels={deliveryLabels}
+            verificationLabels={verificationLabels}
+            activityLabels={activityLabels}
+            projectLabels={labels}
+          />
           {project.verification && (
             <ProjectVerificationSection
               project={project}
