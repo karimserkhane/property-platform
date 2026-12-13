@@ -604,6 +604,18 @@
     "source": "Fuente",
     "attribution": "Contiene datos modificados de Copernicus Sentinel."
   },
+  "Timeline": {
+    "title": "Cronología del avance",
+    "short": "Cronología",
+    "intro": "Puntos fechados de las fuentes recopiladas, del más antiguo al más reciente: lo anunciado, lo declarado al registro y lo que muestran las imágenes de satélite. Cada punto abre su prueba.",
+    "natureAnnounced": "Anunciado",
+    "natureDeclared": "Declarado",
+    "natureObserved": "Observado",
+    "completion": "El registro indica la finalización",
+    "missing": "No figura en las fuentes recopiladas:",
+    "empty": "Todavía no hay ningún punto fechado para este proyecto: las fuentes recopiladas no dan entrega anunciada, avance declarado, señal de satélite ni finalización.",
+    "limits": "Las fechas son las de una lectura, una inspección o una imagen. Un vacío significa que no se recopiló nada, no que no ocurriera nada en la obra."
+  },
   "Schedule": {
     "title": "Simulador de calendario de pagos",
     "intro": "Introduzca el precio y el plan de pagos de la oferta o el contrato del promotor. No hay nada prerrellenado: la plataforma no tiene plan ni gastos con fuente para este proyecto.",

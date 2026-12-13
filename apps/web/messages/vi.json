@@ -604,6 +604,18 @@
     "source": "Nguồn",
     "attribution": "Chứa dữ liệu Copernicus Sentinel đã được chỉnh sửa."
   },
+  "Timeline": {
+    "title": "Dòng thời gian tiến độ",
+    "short": "Dòng thời gian",
+    "intro": "Các mốc có ngày từ những nguồn đã thu thập, từ cũ đến mới: điều đã công bố, điều đã khai báo với sổ đăng ký và điều ảnh vệ tinh cho thấy. Mỗi mốc mở ra bằng chứng của nó.",
+    "natureAnnounced": "Đã công bố",
+    "natureDeclared": "Đã khai báo",
+    "natureObserved": "Đã quan sát",
+    "completion": "Sổ đăng ký ghi hoàn thành",
+    "missing": "Không có trong các nguồn đã thu thập:",
+    "empty": "Chưa có mốc nào có ngày cho dự án này: các nguồn đã thu thập không có ngày bàn giao công bố, tiến độ khai báo, tín hiệu vệ tinh hay ghi nhận hoàn thành.",
+    "limits": "Ngày hiển thị là ngày đọc, ngày kiểm tra hoặc ngày chụp ảnh. Khoảng trống nghĩa là không thu thập được gì, không phải công trường không có gì diễn ra."
+  },
   "Schedule": {
     "title": "Mô phỏng lịch thanh toán",
     "intro": "Nhập giá và kế hoạch thanh toán từ chào bán hoặc hợp đồng của chủ đầu tư. Không có gì được điền sẵn: nền tảng không có kế hoạch hay phí có nguồn cho dự án này.",

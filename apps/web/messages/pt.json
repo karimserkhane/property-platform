@@ -604,6 +604,18 @@
     "source": "Fonte",
     "attribution": "Contém dados modificados do Copernicus Sentinel."
   },
+  "Timeline": {
+    "title": "Linha do tempo do progresso",
+    "short": "Linha do tempo",
+    "intro": "Pontos datados das fontes coletadas, do mais antigo ao mais recente: o que foi anunciado, o que foi declarado ao registro e o que mostram as imagens de satélite. Cada ponto abre sua prova.",
+    "natureAnnounced": "Anunciado",
+    "natureDeclared": "Declarado",
+    "natureObserved": "Observado",
+    "completion": "O registro indica a conclusão",
+    "missing": "Ausente das fontes coletadas:",
+    "empty": "Ainda não há ponto datado para este projeto: as fontes coletadas não trazem entrega anunciada, progresso declarado, sinal de satélite nem conclusão.",
+    "limits": "As datas são as de uma leitura, uma inspeção ou uma imagem. Uma lacuna significa que nada foi coletado, não que nada aconteceu na obra."
+  },
   "Schedule": {
     "title": "Simulador do calendário de pagamentos",
     "intro": "Introduza o preço e o plano de pagamentos da oferta ou do contrato do promotor. Nada vem preenchido: a plataforma não tem plano nem taxas com fonte para este projeto.",
