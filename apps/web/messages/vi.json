@@ -611,7 +611,6 @@
     "natureAnnounced": "Đã công bố",
     "natureDeclared": "Đã khai báo",
     "natureObserved": "Đã quan sát",
-    "completion": "Sổ đăng ký ghi hoàn thành",
     "missing": "Không có trong các nguồn đã thu thập:",
     "empty": "Chưa có mốc nào có ngày cho dự án này: các nguồn đã thu thập không có ngày bàn giao công bố, tiến độ khai báo, tín hiệu vệ tinh hay ghi nhận hoàn thành.",
     "limits": "Ngày hiển thị là ngày đọc, ngày kiểm tra hoặc ngày chụp ảnh. Khoảng trống nghĩa là không thu thập được gì, không phải công trường không có gì diễn ra."

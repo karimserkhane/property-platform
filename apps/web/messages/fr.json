@@ -611,7 +611,6 @@
     "natureAnnounced": "Annoncé",
     "natureDeclared": "Déclaré",
     "natureObserved": "Observé",
-    "completion": "Le registre indique l'achèvement",
     "missing": "Absent des sources collectées :",
     "empty": "Aucun point daté pour ce projet : les sources collectées ne donnent ni livraison annoncée, ni avancement déclaré, ni signal satellite, ni achèvement.",
     "limits": "Les dates sont celles d'une lecture, d'une inspection ou d'une image. Un vide signifie que rien n'a été collecté, pas qu'il ne s'est rien passé sur le chantier."

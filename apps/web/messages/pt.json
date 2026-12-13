@@ -611,7 +611,6 @@
     "natureAnnounced": "Anunciado",
     "natureDeclared": "Declarado",
     "natureObserved": "Observado",
-    "completion": "O registro indica a conclusão",
     "missing": "Ausente das fontes coletadas:",
     "empty": "Ainda não há ponto datado para este projeto: as fontes coletadas não trazem entrega anunciada, progresso declarado, sinal de satélite nem conclusão.",
     "limits": "As datas são as de uma leitura, uma inspeção ou uma imagem. Uma lacuna significa que nada foi coletado, não que nada aconteceu na obra."

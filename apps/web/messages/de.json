@@ -611,7 +611,6 @@
     "natureAnnounced": "Angekündigt",
     "natureDeclared": "Gemeldet",
     "natureObserved": "Beobachtet",
-    "completion": "Das Register meldet die Fertigstellung",
     "missing": "In den erfassten Quellen nicht enthalten:",
     "empty": "Noch kein datierter Punkt für dieses Projekt: Die erfassten Quellen nennen weder eine angekündigte Übergabe noch gemeldeten Fortschritt, ein Satellitensignal oder eine Fertigstellung.",
     "limits": "Die Daten sind die einer Abfrage, einer Inspektion oder eines Bildes. Eine Lücke bedeutet, dass nichts erfasst wurde, nicht, dass auf der Baustelle nichts geschah."

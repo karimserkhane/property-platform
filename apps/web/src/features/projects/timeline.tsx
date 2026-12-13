@@ -46,7 +46,6 @@ function Day({ value, locale }: { value: string; locale: string }) {
 }
 
 function kindLabels({
-  labels,
   deliveryLabels,
   verificationLabels,
   activityLabels,
@@ -55,7 +54,7 @@ function kindLabels({
     announcement: deliveryLabels.announcements,
     progress: verificationLabels.progress,
     satellite: activityLabels.title,
-    completion: labels.completion,
+    completion: deliveryLabels.completedObserved,
   };
 }
 

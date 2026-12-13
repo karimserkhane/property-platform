@@ -611,7 +611,6 @@
     "natureAnnounced": "Anunciado",
     "natureDeclared": "Declarado",
     "natureObserved": "Observado",
-    "completion": "El registro indica la finalización",
     "missing": "No figura en las fuentes recopiladas:",
     "empty": "Todavía no hay ningún punto fechado para este proyecto: las fuentes recopiladas no dan entrega anunciada, avance declarado, señal de satélite ni finalización.",
     "limits": "Las fechas son las de una lectura, una inspección o una imagen. Un vacío significa que no se recopiló nada, no que no ocurriera nada en la obra."

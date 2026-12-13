@@ -611,7 +611,6 @@
     "natureAnnounced": "Announced",
     "natureDeclared": "Declared",
     "natureObserved": "Observed",
-    "completion": "The register states completion",
     "missing": "Not found in the collected sources:",
     "empty": "No dated point for this project yet: the collected sources give no announced handover, declared progress, satellite signal or completion.",
     "limits": "Dates are those of a reading, an inspection or an image. A gap means nothing was collected, not that nothing happened on site."
