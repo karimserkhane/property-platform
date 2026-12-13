@@ -6127,6 +6127,13 @@
           },
           "latest": {
             "$ref": "#/components/schemas/ActivityMeasurementResponse"
+          },
+          "earlier": {
+            "items": {
+              "$ref": "#/components/schemas/ActivityMeasurementResponse"
+            },
+            "title": "Earlier",
+            "type": "array"
           }
         },
         "required": [
@@ -6136,7 +6143,8 @@
           "area_m2",
           "area_basis",
           "position_method",
-          "latest"
+          "latest",
+          "earlier"
         ],
         "title": "ActivityParcelResponse",
         "type": "object"
@@ -6757,7 +6765,7 @@
         "type": "object"
       },
       "ProjectConstructionActivityResponse": {
-        "description": "Latest satellite measurement of each measured parcel of the project.",
+        "description": "Satellite measurements of each measured parcel of the project.",
         "properties": {
           "source": {
             "$ref": "#/components/schemas/ActivitySourceResponse"
@@ -7568,6 +7576,13 @@
               }
             ]
           },
+          "announcements": {
+            "items": {
+              "$ref": "#/components/schemas/DeliveryAnnouncementResponse"
+            },
+            "title": "Announcements",
+            "type": "array"
+          },
           "register_readings": {
             "items": {
               "$ref": "#/components/schemas/DeliveryRegisterResponse"
@@ -7602,6 +7617,7 @@
         },
         "required": [
           "latest_reading",
+          "announcements",
           "register_readings",
           "completion",
           "official_links",
