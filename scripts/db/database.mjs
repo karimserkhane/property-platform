@@ -3,6 +3,7 @@
 //
 //   node scripts/db/database.mjs roles [--yes]
 //   node scripts/db/database.mjs ownership [--db property_platform|scratch_<agent>] [--yes]
+//   node scripts/db/database.mjs extensions [--yes]
 //   node scripts/db/database.mjs scratch list
 //   node scripts/db/database.mjs scratch create <agent> [--name <suffix>] [--yes]
 //   node scripts/db/database.mjs scratch drop <agent> [--name <suffix>] [--yes]
@@ -191,6 +192,39 @@ SELECT n.nspname AS schema,
 `;
 }
 
+// A47: after a new PostGIS image, bring the catalogue of one database to the version of the
+// installed library. PostGIS 3.7 no longer ships the US Tiger geocoder: it is dropped when the
+// server cannot provide it, because a later dump would ask for it and fail to restore. No
+// CASCADE: an object that depends on it, or a table added to its schemas, stops the procedure.
+// GIN indexes are rebuilt, as the PostgreSQL 18.7 release notes advise. Safe to run again.
+export function extensionsSql(database) {
+  if (database !== SHARED_DATABASE && database !== TEMPLATE_DATABASE)
+    throw new DatabaseError(`Refusé : ${database}`);
+  const schemas = BUSINESS_SCHEMAS.map((s) => `'${s}'`).join(", ");
+  const geocoderGone = `NOT EXISTS (SELECT 1 FROM pg_available_extensions WHERE name = 'postgis_tiger_geocoder')`;
+  return `\\set ON_ERROR_STOP on
+SELECT format('ALTER EXTENSION %I UPDATE', e.extname)
+  FROM pg_extension e JOIN pg_available_extensions a ON a.name = e.extname
+ WHERE e.extname IN ('postgis', 'postgis_topology', 'postgis_tiger_geocoder')
+   AND e.extversion <> a.default_version
+ ORDER BY e.extname <> 'postgis', e.extname \\gexec
+BEGIN;
+SELECT 'DROP EXTENSION postgis_tiger_geocoder'
+ WHERE ${geocoderGone} AND EXISTS (SELECT 1 FROM pg_extension WHERE extname = 'postgis_tiger_geocoder') \\gexec
+SELECT format('DROP SCHEMA %I', n.nspname) FROM pg_namespace n
+ WHERE n.nspname IN ('tiger', 'tiger_data') AND ${geocoderGone} \\gexec
+SELECT format('ALTER DATABASE %I SET search_path = "$user", public, topology', current_database())
+  FROM pg_db_role_setting s JOIN pg_database d ON d.oid = s.setdatabase
+ WHERE d.datname = current_database() AND s.setrole = 0 AND ${geocoderGone}
+   AND EXISTS (SELECT 1 FROM unnest(s.setconfig) c WHERE c LIKE 'search_path=%tiger%') \\gexec
+COMMIT;
+SELECT format('REINDEX INDEX %I.%I', n.nspname, c.relname)
+  FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace JOIN pg_am am ON am.oid = c.relam
+ WHERE c.relkind = 'i' AND am.amname = 'gin' AND n.nspname IN (${schemas}) \\gexec
+SELECT current_database() AS database, extname, extversion FROM pg_extension ORDER BY 2;
+`;
+}
+
 const LIST_SQL = `SELECT datname, pg_size_pretty(pg_database_size(datname)), pg_get_userbyid(datdba)
   FROM pg_database WHERE datname LIKE 'scratch\\_%' ORDER BY 1;`;
 
@@ -336,6 +370,22 @@ export async function ownership(rt, opts) {
   }
   rt.superuserSql(ownershipSql(database), {}, database);
   rt.log("Propriété à jour.");
+  return 0;
+}
+
+export async function extensions(rt, opts) {
+  const databases = [SHARED_DATABASE, TEMPLATE_DATABASE].filter((name) =>
+    rt.databaseExists(name),
+  );
+  rt.log(
+    `${databases.join(", ")} : extensions PostGIS mises à la version du serveur, géocodeur américain retiré si l'image ne le fournit plus, index GIN reconstruits (procédure rejouable).`,
+  );
+  if (!opts.yes) {
+    rt.log("Plan seulement : relancer avec --yes pour appliquer.");
+    return 0;
+  }
+  for (const name of databases) rt.superuserSql(extensionsSql(name), {}, name);
+  rt.log("Extensions à jour.");
   return 0;
 }
 
@@ -520,9 +570,10 @@ async function main() {
   if (opts.command === "roles") return roles(rt, opts);
   if (opts.command === "scratch") return scratch(rt, opts);
   if (opts.command === "ownership") return ownership(rt, opts);
+  if (opts.command === "extensions") return extensions(rt, opts);
   if (opts.command === "psql") return psql(rt, opts);
   throw new DatabaseError(
-    "Commandes : roles, ownership, scratch list|create|drop, psql (voir docs/engineering/DATABASE_ROLES.md).",
+    "Commandes : roles, ownership, extensions, scratch list|create|drop, psql (voir docs/engineering/DATABASE_ROLES.md).",
   );
 }
 
