@@ -19,6 +19,6 @@
     "contracts:check": "pnpm --filter @property-platform/contracts check"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.5.15"
+    "@biomejs/biome": "2.6.10"
   }
 }
