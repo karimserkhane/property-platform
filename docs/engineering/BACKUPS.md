@@ -100,6 +100,13 @@ docker compose -f infra/local/compose.yaml cp .cache/backups/property_platform-<
 docker compose -f infra/local/compose.yaml exec db pg_restore -U property_platform --no-owner --no-privileges --exit-on-error -d property_platform_restored /tmp/restore.dump
 ```
 
+Une sauvegarde prise avant le passage à PostGIS 3.7 ([A47](../tasks/A47.md)) réclame l'extension `postgis_tiger_geocoder`, que l'image 3.7 ne fournit plus. Retirer ses lignes de la liste avant de restaurer :
+
+```bash
+docker compose -f infra/local/compose.yaml exec db sh -c "pg_restore --list /tmp/restore.dump | grep -v -E 'postgis_tiger_geocoder|SCHEMA - tiger|TABLE DATA tiger ' > /tmp/restore.list"
+docker compose -f infra/local/compose.yaml exec db pg_restore -U property_platform --no-owner --no-privileges --exit-on-error --use-list=/tmp/restore.list -d property_platform_restored /tmp/restore.dump
+```
+
 Depuis une copie chiffrée, déchiffrer d'abord chaque fichier : `age --decrypt -i <fichier de clé> -o <nom> <nom>.age` (le binaire officiel d'age suffit, sans ce dépôt).
 
 Comparer ensuite les comptes avec le manifeste (le flow `restore-check` fait la même vérification). Les fichiers de `files/media` et `files/receipts` se recopient dans les volumes `media-data` et `ingestion-data` par un conteneur temporaire qui monte ces volumes.
