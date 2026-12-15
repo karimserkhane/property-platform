@@ -44,7 +44,7 @@ Après application des migrations, les tables métier sont réparties entre `rea
 | `public.evidence_auditevent` | `evidence` | `evidence.audit_event`, audit limité aux parcelles aujourd'hui |
 | `public.evidence_quarantinedobservation` | `evidence` | `evidence.quarantined_observation` |
 
-Les tables techniques Django restent gérées par leurs migrations. Les extensions PostGIS et leurs fonctions ne doivent pas être déplacées comme des tables ordinaires. `tiger` et `topology`, présents dans l'image locale, ne sont pas utilisés par notre import. Leur présence ne signifie pas que leurs données alimentent le site.
+Les tables techniques Django restent gérées par leurs migrations. Les extensions PostGIS et leurs fonctions ne doivent pas être déplacées comme des tables ordinaires. `tiger` (retiré avec PostGIS 3.7, [A47](../tasks/A47.md)) et `topology`, présents dans l'image locale, ne sont pas utilisés par notre import. Leur présence ne signifie pas que leurs données alimentent le site.
 
 L'inspection locale a trouvé PostgreSQL 18.6 et PostGIS 3.6.4, 2 431 parcelles valides/non vides en EPSG:4326, une observation en quarantaine et aucun lien contradictoire entre les événements d'audit, observations et acquisitions existants. Ce sont des constats datés, pas des effectifs garantis pour les imports futurs. Les tables métier restent de petite taille ; rien ne justifie aujourd'hui partitionnement, réplication de lecture ou séparation en plusieurs bases.
 

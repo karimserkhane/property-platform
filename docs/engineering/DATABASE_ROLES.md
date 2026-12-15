@@ -48,6 +48,10 @@ node scripts/db/database.mjs scratch list
 
 Options communes : `--container` (par défaut `property-platform-local-db-1`), `--superuser` (par défaut `property_platform`), `--secrets` (autre fichier de mots de passe, pour un serveur jetable).
 
+## Extensions après un changement d'image
+
+`node scripts/db/database.mjs extensions [--yes]` (A47) aligne les extensions PostGIS de `property_platform` et `template_postgis` sur la version du serveur. Déroulé et marche arrière dans [TOOLCHAIN.md](TOOLCHAIN.md#postgis-36-vers-37--15-décembre-2026-a47).
+
 ## Essai du 14 novembre 2026
 
 Sur un serveur PostGIS jetable (même image figée, données en mémoire, sans réseau), jamais sur la base partagée :

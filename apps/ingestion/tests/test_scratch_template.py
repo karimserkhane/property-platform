@@ -62,6 +62,52 @@ def test_nothing_is_skipped_when_the_template_provides_nothing():
     assert listing == TOC
 
 
+RETIRED_LINES = """11; 2615 19385 SCHEMA - tiger property_platform
+4; 3079 20916 EXTENSION - postgis_tiger_geocoder
+5963; 0 0 COMMENT - EXTENSION postgis_tiger_geocoder
+4863; 0 20922 TABLE DATA tiger geocode_settings property_platform
+4864; 0 21283 TABLE DATA tiger pagc_gaz property_platform
+"""
+BUSINESS_LINE = "4793; 0 19831 TABLE DATA real_estate parcel property_platform\n"
+
+
+def test_a_geocoder_the_server_no_longer_ships_is_skipped():
+    # A47: dump of a PostGIS 3.6 server, restored on PostGIS 3.7.
+    provided = {
+        "extensions": {"postgis"},
+        "schemas": {"public"},
+        "members": set(),
+        "retired": {"postgis_tiger_geocoder"},
+    }
+    listing, skipped = scratch_template.restore_list(RETIRED_LINES + BUSINESS_LINE, provided)
+    assert listing == BUSINESS_LINE
+    assert skipped == 5
+
+
+def test_an_unknown_missing_extension_is_kept_so_the_restore_fails_visibly():
+    line = "9; 3079 30000 EXTENSION - pg_trgm\n"
+    provided = {
+        "extensions": set(),
+        "schemas": set(),
+        "members": set(),
+        "retired": {"postgis_tiger_geocoder"},
+    }
+    assert scratch_template.restore_list(line, provided) == (line, 0)
+
+
+def test_provided_objects_reports_the_geocoder_as_retired_only_when_unavailable():
+    def cursor(available, installed):
+        answers = iter([[(name,) for name in installed], [("public",)], [], available])
+        return SimpleNamespace(execute=lambda query: None, fetchall=lambda: next(answers))
+
+    geocoder = "postgis_tiger_geocoder"
+    assert scratch_template.provided_objects(cursor([("postgis",)], ["postgis"]))["retired"] == {
+        geocoder
+    }
+    assert not scratch_template.provided_objects(cursor([(geocoder,)], []))["retired"]
+    assert not scratch_template.provided_objects(cursor([], [geocoder]))["retired"]
+
+
 def admin(exists):
     return SimpleNamespace(
         execute=lambda query, params: SimpleNamespace(fetchone=lambda: (exists,))
