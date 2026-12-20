@@ -63,7 +63,7 @@ Priorité : 1 = d'abord. Une tâche est prenable si son statut est `todo`, si to
 | [B08](B08.md) | B | Liens de vérification officielle DARI des projets enregistrés | 1 | B02 | non (décidée le 03/11 : consultation par un agent) | done | claude |
 | [B09](B09.md) | B | Liens de parcelle relus des projets sur plan | 2 | B06, A02 | non | done | claude |
 | [B10](B10.md) | B | Qualifier les permis de construire et QR de chantier d'Abu Dhabi | 2 | — | si ambiguïté | done | claude |
-| [B11](B11.md) | B | Frise d'avancement d'un projet sur sa fiche | 2 | B05, B07, B03 | non | todo | unassigned |
+| [B11](B11.md) | B | Frise d'avancement d'un projet sur sa fiche | 2 | B05, B07, B03 | non | done | claude |
 | [B12](B12.md) | B | Complétude du dossier et nature de chaque valeur affichée | 2 | B05 | non | todo | unassigned |
 | [B13](B13.md) | B | Démonstration sur téléphone et essais avec cinq utilisateurs cibles | 3 | B05 | non (décidée le 07/11 : protocole ; recrutement par Karim) | todo | unassigned |
 | [B14](B14.md) | B | Avant d'ouvrir le site : sources autorisées pour les projets qui dépendent de sites interdits | 3 | A22 | non | todo | unassigned |
