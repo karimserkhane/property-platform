@@ -1,0 +1,56 @@
+.events {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.event {
+  position: relative;
+  min-width: 0;
+  padding-block: 0 20px;
+  padding-inline-start: 26px;
+  border-inline-start: 2px solid #ddd6c8;
+  margin-inline-start: 6px;
+  overflow-wrap: anywhere;
+}
+.event:last-child {
+  border-inline-start-color: transparent;
+}
+.event::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 3px;
+  inset-inline-start: -8px;
+  inline-size: 14px;
+  block-size: 14px;
+  box-sizing: border-box;
+  border: 3px solid #a48150;
+  border-radius: 50%;
+  background: #f8f5ee;
+}
+.event[data-nature="declared"]::before {
+  background: #a48150;
+}
+.event[data-nature="observed"]::before {
+  border-color: #2f5d3a;
+  border-radius: 2px;
+}
+.event p {
+  margin-block: 4px;
+}
+.when {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  font-size: 13px;
+  color: #586b70;
+}
+.event h3 {
+  margin-block: 6px 4px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.flag {
+  font-weight: 600;
+  color: #8a3b1f;
+}

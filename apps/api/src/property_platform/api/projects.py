@@ -267,6 +267,7 @@ class VerificationContradictionResponse(Schema):
 
 class ProjectVerificationResponse(Schema):
     latest_reading: VerificationRegisterResponse | None
+    announcements: list[DeliveryAnnouncementResponse]
     register_readings: list[DeliveryRegisterResponse]
     completion: DeliveryCompletionResponse | None
     official_links: list[VerificationLinkResponse]
@@ -306,6 +307,8 @@ class ActivityParcelResponse(Schema):
     area_basis: Literal["reviewed_parcel", "parcel_containing_position"]
     position_method: Literal["cadastral_parcel", "authority_point", "building_footprint"]
     latest: ActivityMeasurementResponse
+    # Comparisons of earlier scene pairs, newest first (B11).
+    earlier: list[ActivityMeasurementResponse]
 
 
 class ActivitySourceResponse(Schema):
@@ -315,7 +318,7 @@ class ActivitySourceResponse(Schema):
 
 
 class ProjectConstructionActivityResponse(Schema):
-    """Latest satellite measurement of each measured parcel of the project."""
+    """Satellite measurements of each measured parcel of the project."""
 
     source: ActivitySourceResponse
     parcels: list[ActivityParcelResponse]

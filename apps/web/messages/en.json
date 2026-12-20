@@ -604,6 +604,17 @@
     "source": "Source",
     "attribution": "Contains modified Copernicus Sentinel data."
   },
+  "Timeline": {
+    "title": "Progress timeline",
+    "short": "Timeline",
+    "intro": "Dated points from the collected sources, oldest first: what was announced, what was declared to the register and what satellite images show. Each point opens its proof.",
+    "natureAnnounced": "Announced",
+    "natureDeclared": "Declared",
+    "natureObserved": "Observed",
+    "missing": "Not found in the collected sources:",
+    "empty": "No dated point for this project yet: the collected sources give no announced handover, declared progress, satellite signal or completion.",
+    "limits": "Dates are those of a reading, an inspection or an image. A gap means nothing was collected, not that nothing happened on site."
+  },
   "Schedule": {
     "title": "Payment schedule simulator",
     "intro": "Enter the price and the payment plan from the developer's offer or contract. Nothing is filled in for you: the platform has no sourced plan or fee for this project.",

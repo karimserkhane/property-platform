@@ -99,7 +99,7 @@ def contradictions(history):
 
 
 def project_verification_sheet(project, accepted):
-    """Latest register facts, register history, official links and contradictions."""
+    """Latest register facts, dated history, official links and contradictions."""
     announcements, register, newest = delivery_readings(accepted, [project])
     history = project_history(announcements.get(project.id, []), register.get(project.id, []))
     latest = newest.get(project.id)
@@ -108,6 +108,7 @@ def project_verification_sheet(project, accepted):
     )
     return {
         "latest_reading": register_facts(latest) if latest else None,
+        "announcements": history["announcements"],
         "register_readings": history["register_readings"],
         "completion": history["completion"],
         "official_links": [
