@@ -581,7 +581,7 @@ docker compose -f infra/local/compose.yaml up -d --build
 docker compose -f infra/local/compose.yaml ps
 ```
 
-La première commande valide le Compose. La deuxième télécharge PostgreSQL 18/PostGIS 3.6, construit l'image Python et démarre db et api en arrière-plan. Le premier lancement est plus long que les suivants.
+La première commande valide le Compose. La deuxième télécharge PostgreSQL 18/PostGIS 3.7, construit l'image Python et démarre db et api en arrière-plan. Le premier lancement est plus long que les suivants.
 
 ### Lire cette commande sans jargon
 
@@ -624,7 +624,7 @@ name: property-platform-local
 
 services:
   db:
-    image: postgis/postgis:18-3.6
+    image: postgis/postgis:18-3.7
 
   api:
     build:
@@ -635,7 +635,7 @@ services:
 | Élément | Base de données | Backend Django |
 |---|---|---|
 | Service défini sous `services:` | `db` | `api` |
-| Image utilisée | `postgis/postgis:18-3.6`, téléchargée si nécessaire | `property-platform-local-api`, construite localement depuis notre Dockerfile |
+| Image utilisée | `postgis/postgis:18-3.7`, téléchargée si nécessaire | `property-platform-local-api`, construite localement depuis notre Dockerfile |
 | Conteneur créé | `property-platform-local-db-1` | `property-platform-local-api-1` |
 
 `name: property-platform-local` fixe le nom du projet Compose. Par défaut, le nom du conteneur suit **projet + service + numéro** : `property-platform-local` + `api` + `1` donne `property-platform-local-api-1`. Le numéro distingue les instances d'un service. Pour `api`, nous n'avons pas déclaré de champ `image:` : Compose attribue à l'image construite le nom `property-platform-local-api`. Ces noms correspondent aux commandes de ce guide, sans option ni variable qui remplace le nom du projet.

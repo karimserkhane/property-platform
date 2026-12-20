@@ -7,6 +7,8 @@ import {
   createScratchSql,
   DatabaseError,
   dropScratchSql,
+  extensions,
+  extensionsSql,
   isScratchName,
   MIN_FREE_BYTES,
   ownership,
@@ -284,4 +286,29 @@ test("ownership prints a plan without --yes and applies with it", async () => {
   );
   const missing = fakeRuntime({ roles: new Set() });
   await assert.rejects(ownership(missing.rt, { yes: true }), /roles --yes/);
+});
+
+test("extensions follow the server and never cascade", () => {
+  const text = extensionsSql("property_platform");
+  assert.match(text, /ALTER EXTENSION %I UPDATE/);
+  // The geocoder goes only when the server no longer ships it.
+  assert.match(
+    text,
+    /'DROP EXTENSION postgis_tiger_geocoder'\s+WHERE NOT EXISTS \(SELECT 1 FROM pg_available_extensions/,
+  );
+  assert.ok(!text.includes("CASCADE"));
+  for (const bad of ["postgres", "scratch_claude", "x; DROP DATABASE y"]) {
+    assert.throws(() => extensionsSql(bad), DatabaseError);
+  }
+});
+
+test("extensions prints a plan without --yes, then covers the template too", async () => {
+  const { rt, state } = fakeRuntime();
+  assert.equal(await extensions(rt, { yes: false }), 0);
+  assert.equal(state.sql.length, 0);
+  assert.equal(await extensions(rt, { yes: true }), 0);
+  assert.deepEqual(
+    state.sql.map((call) => call.database),
+    ["property_platform", "template_postgis"],
+  );
 });
