@@ -58,8 +58,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
         with:
-          version: "0.13.7"
-          python-version: "3.14.10"
+          version: "0.13.15"
+          python-version: "3.14.11"
       - run: sudo apt-get update && sudo apt-get install -y libgdal-dev
       - run: uv sync --project apps/api --frozen
       - run: uv run --project apps/api ruff check apps/api
@@ -111,8 +111,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
         with:
-          version: "0.13.7"
-          python-version: "3.14.10"
+          version: "0.13.15"
+          python-version: "3.14.11"
       - run: uv lock --project apps/ingestion --check
       - run: uv sync --project apps/ingestion --frozen
       - run: uv run --project apps/ingestion ruff check apps/ingestion

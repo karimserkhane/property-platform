@@ -23,8 +23,8 @@ La demande de mise à jour porte sur les dernières versions stables des outils 
 | Biome | 2.5.15 | Déjà dernière version stable vérifiée |
 | Playwright (`@playwright/test`, image `mcr.microsoft.com/playwright:v1.65.0-noble` par digest) | 1.65.0 | Parcours navigateur `checks-e2e` uniquement, jamais dans le runtime web. Paquet npm publié le 5 novembre 2026, pris le 14 novembre (cycle de mises à jour) ; le digest de l'image date du 11 novembre (image reconstruite par Microsoft), d'où une PR tenue en brouillon jusqu'au 18 novembre. Corrige les failles critiques du Firefox 157.0 de la 1.64.0 : l'exception de `.grype.yaml` est retirée (A40). Le paquet npm et l'image doivent rester à la même version. Voir [E2E.md](E2E.md) |
 | openapi-typescript | 7.13.0 | Déjà dernière version stable vérifiée |
-| Python | 3.14.10 | Version compatible Django la plus récente ; .python-version, CI et image API ; correctif de sécurité de 3.14.8 (A40) |
-| uv | 0.13.7 | Images API, ingestion et contrôles, CI ; connaît Python 3.14.10, ce qui retire `setup-python` de la CI (13 novembre 2026) |
+| Python | 3.14.11 | Version compatible Django la plus récente ; .python-version, CI et images API, ingestion et contrôles ; publiée le 8 décembre 2026, prise le 21 décembre (cycle de mises à jour) |
+| uv | 0.13.15 | Images API, ingestion et contrôles, CI ; première version qui connaît Python 3.14.11 (publiée le 12 décembre 2026, prise le 21 décembre). La 0.14.0 du 17 décembre attend la fin du délai de 7 jours |
 | Django | 6.1.4 | Mise à jour du framework, désormais hors branche 5.2 LTS ; 6.1.4 corrige une injection SQL critique (GHSA-c7wh-8726-4mmj) |
 | Django Ninja | 1.7.1 | Dernière version stable vérifiée |
 | dj-database-url | 3.1.2 | Dernière version stable vérifiée |
@@ -42,7 +42,7 @@ La demande de mise à jour porte sur les dernières versions stables des outils 
 | PostgreSQL / PostGIS | Tag 18-3.6 | Dernier couple stable fourni par l'image PostGIS ; versions mineures du tag évolutives |
 | Client PostgreSQL de l'ingestion | postgresql-client-18 (dépôt PGDG `trixie-pgdg`, clé vérifiée par empreinte) | `pg_dump`/`pg_restore` de même version majeure que le serveur, pour les [sauvegardes](BACKUPS.md) |
 | PostgreSQL des métadonnées Prefect | Image 18.6-trixie | Base distincte `prefect`, sans PostGIS ni port publié vers l'hôte |
-| Base des images applicatives | Debian Trixie | Node 26.15.0-trixie-slim / Python 3.14.10-slim-trixie |
+| Base des images applicatives | Debian Trixie | Node 26.15.0-trixie-slim / Python 3.14.11-slim-trixie |
 | GitHub checkout / setup-node | 7.0.1 / 7.1.0 | Releases stables vérifiées |
 | pnpm action-setup / setup-uv | 6.1.0 / 10.3.0 | Releases stables vérifiées via l'API GitHub |
 
@@ -52,7 +52,7 @@ Les versions npm proviennent du dist-tag latest du registre officiel ; les versi
 
 **Planificateur Prefect — correction du 20 octobre 2026.** SQLAlchemy 2.1.4, précédemment résolu transitivement, faisait échouer `schedule_deployments` lors des insertions ORM groupées (`Can't evaluate bulk DML statement; please supply a bulk_dml decorated function`). Les lancements manuels fonctionnaient malgré cet échec des calendriers. L’API des [hybrides SQLAlchemy 2.1](https://docs.sqlalchemy.org/en/21/orm/extensions/hybrid.html) explique le nouveau hook de DML. L’ingestion fixe désormais [SQLAlchemy 2.0.55](https://pypi.org/project/SQLAlchemy/2.0.55/), dernière maintenance 2.0 vérifiée, compatible avec la contrainte Prefect. Le manifeste et le lockfile sont alignés ; serveur et runner utilisent la même image. La CI conserve `uv lock --check`, le build gelé et les tests ingestion. Une mise à jour 2.1 exige de vérifier une création automatique de runs planifiés sur PostgreSQL, en plus des lancements manuels. Aucune migration de schéma Prefect ou de base métier n’est requise par cette correction.
 
-**Python 3.15.0 vient d'être publié, mais Django 6.1 documente uniquement Python 3.12 à 3.14.** L'image Python officielle vérifiée publie aussi 3.14.10 comme version stable de la branche 3.14. Nous utilisons donc 3.14.10, et ne déclarons pas 3.15 validé. Une prochaine mise à jour pourra le tester lorsque framework, wheels et image stable seront disponibles ensemble.
+**Python 3.15.0 vient d'être publié, mais Django 6.1 documente uniquement Python 3.12 à 3.14.** L'image Python officielle vérifiée publie aussi 3.14.11 comme version stable de la branche 3.14. Nous utilisons donc 3.14.11, et ne déclarons pas 3.15 validé. Une prochaine mise à jour pourra le tester lorsque framework, wheels et image stable seront disponibles ensemble.
 
 **TypeScript 7 n'expose plus l'ancienne API du compilateur.** Next.js en utilise encore une, et openapi-typescript 7.13.0 annonce un peer TypeScript ^5.x. Le typage du code utilise bien 7.0.2, avec des commandes explicites ; l'API 6 est fournie via le paquet de compatibilité officiel pour Next (version du paquet 6.0.2, API embarquée 6.0.3 constatée), et l'API 5 reste locale au générateur. Aucun peer n'est forcé ou ignoré pour masquer ce décalage. Supprimer ces dépendances de compatibilité demande une évolution des outils qui les consomment.
 
@@ -70,9 +70,9 @@ Le passage de 17 à 18 est une migration majeure, pas une simple mise à jour de
 
 ## Orchestration isolée — 13 octobre 2026
 
-**Prefect 3.8.8 et HTTPX 0.28.1** sont les dernières versions stables vérifiées dans les métadonnées officielles PyPI pour cet ajout. Elles sont fixées dans [apps/ingestion/pyproject.toml](../../apps/ingestion/pyproject.toml) et résolues avec leurs dépendances dans [apps/ingestion/uv.lock](../../apps/ingestion/uv.lock). Prefect annonce Python `>=3.10,<3.15`, dont Python 3.14 ; le runtime reste **Python 3.14.10** pour respecter aussi la compatibilité Django. Cet ajout ne remplace pas les compilateurs et leurs dépendances de compatibilité web. Sources : [Prefect 3.8.8](https://pypi.org/project/prefect/3.8.8/), [HTTPX 0.28.1](https://pypi.org/project/httpx/0.28.1/).
+**Prefect 3.8.8 et HTTPX 0.28.1** sont les dernières versions stables vérifiées dans les métadonnées officielles PyPI pour cet ajout. Elles sont fixées dans [apps/ingestion/pyproject.toml](../../apps/ingestion/pyproject.toml) et résolues avec leurs dépendances dans [apps/ingestion/uv.lock](../../apps/ingestion/uv.lock). Prefect annonce Python `>=3.10,<3.15`, dont Python 3.14 ; le runtime reste **Python 3.14.11** pour respecter aussi la compatibilité Django. Cet ajout ne remplace pas les compilateurs et leurs dépendances de compatibilité web. Sources : [Prefect 3.8.8](https://pypi.org/project/prefect/3.8.8/), [HTTPX 0.28.1](https://pypi.org/project/httpx/0.28.1/).
 
-L'image [apps/ingestion/Dockerfile](../../apps/ingestion/Dockerfile) utilise `python:3.14.10-slim-trixie` et `ghcr.io/astral-sh/uv:0.13.7`. Elle installe le paquet API local comme dépendance, ainsi que les bibliothèques système GDAL/GEOS/PROJ nécessaires à ses services géographiques. Prefect et HTTPX ne sont pas ajoutés au runtime web/API. Rasterio, OCR et rendu 3D restent hors de cette image.
+L'image [apps/ingestion/Dockerfile](../../apps/ingestion/Dockerfile) utilise `python:3.14.11-slim-trixie` et `ghcr.io/astral-sh/uv:0.13.15`. Elle installe le paquet API local comme dépendance, ainsi que les bibliothèques système GDAL/GEOS/PROJ nécessaires à ses services géographiques. Prefect et HTTPX ne sont pas ajoutés au runtime web/API. Rasterio, OCR et rendu 3D restent hors de cette image.
 
 Le profil [infra/local/compose.ingestion.yaml](../../infra/local/compose.ingestion.yaml) utilise cette image pour le serveur Prefect et le runner, ainsi que `postgres:18.6-trixie` pour leurs métadonnées séparées. La base métier garde son image PostGIS et son volume existant. L'accès UI local est [localhost:4200](http://localhost:4200) ; aucune instance Prefect Cloud ni ressource S3 n'est créée. Le guide [INGESTION.md](INGESTION.md) distingue enregistrement des jobs, activation d'un horaire et véritable exécution d'un import.
 
