@@ -223,6 +223,64 @@ test("the satellite signal states its method and limits, also right to left", as
   await expectNoHorizontalScroll(page);
 });
 
+test("the progress timeline dates and cites each point, also right to left on a phone", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  // Find a project with dated points, on the first directory pages.
+  let found = false;
+  for (let offset = 0; offset < 240 && !found; offset += 48) {
+    await page.goto(`/en/projects?offset=${offset}`);
+    const hrefs = await projectCards(page).evaluateAll((links) =>
+      links.map((link) => link.getAttribute("href") ?? ""),
+    );
+    if (!hrefs.length) break;
+    for (const href of hrefs) {
+      await page.goto(href);
+      const section = page.locator("[data-project-timeline]");
+      await expect(section).toBeVisible();
+      if (await section.locator("[data-timeline-event]").count()) {
+        found = true;
+        break;
+      }
+      // Without a point the section says so instead of drawing an empty timeline.
+      await expect(section).toContainText(
+        "No dated point for this project yet",
+      );
+    }
+  }
+  skipWithoutData(!found, "The local data has no dated project point");
+  const timeline = page.getByRole("region", { name: "Progress timeline" });
+  const points = timeline.locator("[data-timeline-event]");
+  const dates: number[] = [];
+  for (const point of await points.all()) {
+    const value = await point.locator("time").first().getAttribute("datetime");
+    dates.push(Date.parse(value ?? ""));
+    await expect(
+      point.getByText(/^(Announced|Declared|Observed)$/),
+    ).toBeVisible();
+  }
+  expect(dates.every(Number.isFinite)).toBe(true);
+  expect(dates).toEqual([...dates].sort((a, b) => a - b));
+  // A satellite signal is a level, never a share.
+  for (const signal of await timeline
+    .locator('[data-timeline-event="satellite"]')
+    .all())
+    await expect(signal).not.toContainText("%");
+  const proof = points.first().locator("details").first();
+  await proof.locator("summary").click();
+  await expect(
+    proof.locator("[data-project-evidence-rights]").first(),
+  ).toContainText("Licence");
+  await expectNoHorizontalScroll(page);
+  await page.goto(page.url().replace("/en/", "/ar/").split("#")[0]);
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  await expect(
+    page.getByRole("region", { name: "الخط الزمني للتقدم" }),
+  ).toBeVisible();
+  await expectNoHorizontalScroll(page);
+});
+
 test("sources and licences list every reviewed site, also right to left", async ({
   page,
 }) => {

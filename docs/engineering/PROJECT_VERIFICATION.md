@@ -90,8 +90,8 @@ en lecture seule, sur les mêmes lectures que l'[historique de livraison](DELIVE
   - `sources_disagree` : deux sources annoncent des périodes qui ne se recouvrent pas ;
   - `progress_decreased` : une fiche du registre déclare plus tard un avancement plus bas.
 
-Sur la fiche projet, la section « Vérification » (`#project-verification`, juste après la
-présentation, entrée dans la navigation de la fiche) affiche, sur une colonne au téléphone :
+Sur la fiche projet, la section « Vérification » (`#project-verification`, après la
+présentation et la frise, entrée dans la navigation de la fiche) affiche, sur une colonne au téléphone :
 
 - la dernière lecture : statut au registre (texte d'origine, en anglais), numéro, permis,
   vente sur plan, avancement et date d'inspection, rapport et validité (« expiré à la date
@@ -107,3 +107,21 @@ présentation, entrée dans la navigation de la fiche) affiche, sur une colonne 
   d'annulation (B04), puis l'avertissement « pas un conseil ».
 
 Un projet sans lecture du registre affiche seulement que rien ne lui est encore rattaché.
+
+## Frise d'avancement (B11)
+
+Section « Frise d'avancement » de la fiche projet, juste après l'aperçu. Elle range dans l'ordre des dates des lectures que la fiche possède déjà ; elle ne calcule rien entre deux points et ne collecte rien.
+
+| Point | Nature affichée | Date du point | Preuve |
+| --- | --- | --- | --- |
+| Livraison annoncée | Annoncé | Première lecture de l'annonce chez cette source (pas sa date de publication) | Page capturée, date, droits |
+| Avancement déclaré | Déclaré | Inspection citée par le registre, sinon lecture du registre | Lecture ADREC |
+| Changement au sol | Observé | Image la plus récente de la paire | Deux fenêtres Sentinel-2, droits Copernicus |
+| Achèvement vu dans le registre | Déclaré | Première lecture qui l'indique | Lecture ADREC |
+
+- **Une inspection, un point** : deux lectures du registre qui citent la même inspection et le même pourcentage ne font qu'un point. Une lecture sans pourcentage n'en fait aucun.
+- **Satellite** : un niveau, jamais un pourcentage. Une paire impossible à mesurer n'est pas un signal et reste dans la section satellite. La parcelle et la raison de son choix sont rappelées.
+- **Contradictions** : celles de la fiche « Vérification », portées par le point concerné (une baisse d'avancement marque la lecture la plus récente, les autres marquent les annonces). Une ancienne annonce dont la période est passée sans achèvement garde aussi sa marque, avec le retard minimal prouvé.
+- **Vides** : les sortes de points absentes sont nommées sous la frise. Sans aucun point, la section le dit.
+
+Données : `verification.announcements` (annonces du projet, règles de [DELIVERY_HISTORY.md](DELIVERY_HISTORY.md)) et `construction_activity.parcels[].earlier` (paires de scènes antérieures, une mesure par paire), ajoutées à `GET /api/v1/preview/projects/{slug}` pour la frise. Code web : `timeline-events.ts` (composition, testée dans `tests/timeline.test.mjs`) et `timeline.tsx` ; messages `Timeline` en 16 langues. Les permis de construire s'y ajouteront si [B10](../tasks/B10.md) en autorise la collecte.

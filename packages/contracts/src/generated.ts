@@ -1940,6 +1940,8 @@ export interface components {
              */
             position_method: "cadastral_parcel" | "authority_point" | "building_footprint";
             latest: components["schemas"]["ActivityMeasurementResponse"];
+            /** Earlier */
+            earlier: components["schemas"]["ActivityMeasurementResponse"][];
         };
         /** ActivitySourceResponse */
         ActivitySourceResponse: {
@@ -2189,7 +2191,7 @@ export interface components {
         };
         /**
          * ProjectConstructionActivityResponse
-         * @description Latest satellite measurement of each measured parcel of the project.
+         * @description Satellite measurements of each measured parcel of the project.
          */
         ProjectConstructionActivityResponse: {
             source: components["schemas"]["ActivitySourceResponse"];
@@ -2439,6 +2441,8 @@ export interface components {
         /** ProjectVerificationResponse */
         ProjectVerificationResponse: {
             latest_reading: components["schemas"]["VerificationRegisterResponse"] | null;
+            /** Announcements */
+            announcements: components["schemas"]["DeliveryAnnouncementResponse"][];
             /** Register Readings */
             register_readings: components["schemas"]["DeliveryRegisterResponse"][];
             completion: components["schemas"]["DeliveryCompletionResponse"] | null;

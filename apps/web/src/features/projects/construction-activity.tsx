@@ -32,7 +32,7 @@ function Day({ value, locale }: { value: string; locale: string }) {
   );
 }
 
-function Window({
+export function SatelliteWindow({
   label,
   sceneId,
   window,
@@ -107,12 +107,12 @@ function Parcel({
       <details className={`${styles.proof} ${dossier.proof}`}>
         <summary>{labels.images}</summary>
         <ul>
-          <Window
+          <SatelliteWindow
             label={labels.beforeImage}
             sceneId={state.latest.before_scene_id}
             window={state.latest.before_window}
           />
-          <Window
+          <SatelliteWindow
             label={labels.afterImage}
             sceneId={state.latest.after_scene_id}
             window={state.latest.after_window}

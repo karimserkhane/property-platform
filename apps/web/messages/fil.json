@@ -604,6 +604,17 @@
     "source": "Pinagmulan",
     "attribution": "Naglalaman ng binagong datos ng Copernicus Sentinel."
   },
+  "Timeline": {
+    "title": "Timeline ng progreso",
+    "short": "Timeline",
+    "intro": "Mga puntong may petsa mula sa mga nakolektang source, mula pinakaluma hanggang pinakabago: ang inanunsyo, ang idineklara sa rehistro at ang ipinapakita ng mga larawan ng satellite. Binubuksan ng bawat punto ang patunay nito.",
+    "natureAnnounced": "Inanunsyo",
+    "natureDeclared": "Idineklara",
+    "natureObserved": "Naobserbahan",
+    "missing": "Wala sa mga nakolektang source:",
+    "empty": "Wala pang puntong may petsa para sa proyektong ito: walang inanunsyong turnover, idineklarang progreso, signal ng satellite o pagkumpleto sa mga nakolektang source.",
+    "limits": "Ang mga petsa ay sa isang pagbasa, inspeksyon o larawan. Ang puwang ay nangangahulugang walang nakolekta, hindi na walang nangyari sa lugar ng konstruksyon."
+  },
   "Schedule": {
     "title": "Simulator ng iskedyul ng bayad",
     "intro": "Ilagay ang presyo at ang plano ng pagbabayad mula sa alok o kontrata ng developer. Walang paunang laman: walang plano o bayarin na may pinagmulan ang platform para sa proyektong ito.",
