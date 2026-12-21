@@ -615,6 +615,26 @@
     "empty": "Aucun point daté pour ce projet : les sources collectées ne donnent ni livraison annoncée, ni avancement déclaré, ni signal satellite, ni achèvement.",
     "limits": "Les dates sont celles d'une lecture, d'une inspection ou d'une image. Un vide signifie que rien n'a été collecté, pas qu'il ne s'est rien passé sur le chantier."
   },
+  "Completeness": {
+    "title": "Complétude du dossier",
+    "short": "Complétude",
+    "intro": "Les preuves attendues que les sources collectées donnent pour ce projet, et celles qui manquent. Aucune note : chaque preuve est trouvée ou non trouvée.",
+    "found": "Trouvé dans les sources collectées",
+    "missing": "Non trouvé dans les sources collectées",
+    "limits": "Non trouvé veut dire pas encore collecté, pas inexistant.",
+    "registration": "Enregistrement ADREC",
+    "progress": "Avancement daté",
+    "escrow": "Compte séquestre",
+    "officialLink": "Lien vers le registre officiel",
+    "position": "Position et sa précision",
+    "parcel": "Parcelle",
+    "developer": "Promoteur enregistré",
+    "typologies": "Types de logements",
+    "floorPlans": "Plans des logements",
+    "observedSales": "Ventes enregistrées",
+    "paymentPlan": "Plan de paiement cité",
+    "satellite": "Signal satellite"
+  },
   "Schedule": {
     "title": "Simulateur d'échéancier",
     "intro": "Saisissez le prix et le plan de paiement de l'offre ou du contrat du promoteur. Rien n'est prérempli : la plateforme n'a ni plan ni frais sourcé pour ce projet.",

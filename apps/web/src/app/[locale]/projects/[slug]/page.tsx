@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import type { MapLabels, UseLabels } from "@/features/atlas/types";
 import type { ActivityLabels } from "@/features/projects/activity";
+import type { CompletenessLabels } from "@/features/projects/completeness";
 import type { DeliveryLabels } from "@/features/projects/delivery";
 import { ProjectDetailView } from "@/features/projects/detail";
 import { ProjectNeighbourhood } from "@/features/projects/neighbourhood";
@@ -123,6 +124,16 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       timelineText(key as keyof typeof english.Timeline),
     ]),
   ) as TimelineLabels;
+  const completenessText = await getTranslations({
+    locale,
+    namespace: "Completeness",
+  });
+  const completenessLabels = Object.fromEntries(
+    Object.keys(english.Completeness).map((key) => [
+      key,
+      completenessText(key as keyof typeof english.Completeness),
+    ]),
+  ) as CompletenessLabels;
   const useLabels = Object.fromEntries(
     Object.keys(english.Use).map((key) => [
       key,
@@ -147,6 +158,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       deliveryLabels={deliveryLabels}
       scheduleLabels={scheduleLabels}
       timelineLabels={timelineLabels}
+      completenessLabels={completenessLabels}
       neighbourhood={
         area ? (
           <ProjectNeighbourhood

@@ -615,6 +615,26 @@
     "empty": "Chưa có mốc nào có ngày cho dự án này: các nguồn đã thu thập không có ngày bàn giao công bố, tiến độ khai báo, tín hiệu vệ tinh hay ghi nhận hoàn thành.",
     "limits": "Ngày hiển thị là ngày đọc, ngày kiểm tra hoặc ngày chụp ảnh. Khoảng trống nghĩa là không thu thập được gì, không phải công trường không có gì diễn ra."
   },
+  "Completeness": {
+    "title": "Mức đầy đủ của hồ sơ",
+    "short": "Mức đầy đủ",
+    "intro": "Những bằng chứng mong đợi mà các nguồn đã thu thập cung cấp cho dự án này, và những gì còn thiếu. Không có điểm số: mỗi bằng chứng hoặc đã tìm thấy hoặc chưa.",
+    "found": "Tìm thấy trong các nguồn đã thu thập",
+    "missing": "Không tìm thấy trong các nguồn đã thu thập",
+    "limits": "Không tìm thấy nghĩa là chưa thu thập, không phải là không tồn tại.",
+    "registration": "Đăng ký ADREC",
+    "progress": "Tiến độ có ngày",
+    "escrow": "Tài khoản ký quỹ",
+    "officialLink": "Liên kết sổ đăng ký chính thức",
+    "position": "Vị trí và độ chính xác",
+    "parcel": "Lô đất",
+    "developer": "Chủ đầu tư đã đăng ký",
+    "typologies": "Loại căn hộ",
+    "floorPlans": "Mặt bằng căn hộ",
+    "observedSales": "Giao dịch đã đăng ký",
+    "paymentPlan": "Kế hoạch thanh toán có nguồn",
+    "satellite": "Tín hiệu vệ tinh"
+  },
   "Schedule": {
     "title": "Mô phỏng lịch thanh toán",
     "intro": "Nhập giá và kế hoạch thanh toán từ chào bán hoặc hợp đồng của chủ đầu tư. Không có gì được điền sẵn: nền tảng không có kế hoạch hay phí có nguồn cho dự án này.",

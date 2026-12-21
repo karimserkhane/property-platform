@@ -615,6 +615,26 @@
     "empty": "Todavía no hay ningún punto fechado para este proyecto: las fuentes recopiladas no dan entrega anunciada, avance declarado, señal de satélite ni finalización.",
     "limits": "Las fechas son las de una lectura, una inspección o una imagen. Un vacío significa que no se recopiló nada, no que no ocurriera nada en la obra."
   },
+  "Completeness": {
+    "title": "Completitud del expediente",
+    "short": "Completitud",
+    "intro": "Qué pruebas esperadas dan las fuentes recopiladas para este proyecto y cuáles faltan. No hay puntuación: cada prueba se ha encontrado o no.",
+    "found": "Encontrado en las fuentes recopiladas",
+    "missing": "No encontrado en las fuentes recopiladas",
+    "limits": "No encontrado significa aún no recopilado, no que no exista.",
+    "registration": "Registro ADREC",
+    "progress": "Avance fechado",
+    "escrow": "Cuenta de garantía (escrow)",
+    "officialLink": "Enlace al registro oficial",
+    "position": "Posición y su precisión",
+    "parcel": "Parcela",
+    "developer": "Promotor registrado",
+    "typologies": "Tipos de vivienda",
+    "floorPlans": "Planos de las viviendas",
+    "observedSales": "Ventas registradas",
+    "paymentPlan": "Plan de pagos citado",
+    "satellite": "Señal satelital"
+  },
   "Schedule": {
     "title": "Simulador de calendario de pagos",
     "intro": "Introduzca el precio y el plan de pagos de la oferta o el contrato del promotor. No hay nada prerrellenado: la plataforma no tiene plan ni gastos con fuente para este proyecto.",

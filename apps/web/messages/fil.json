@@ -615,6 +615,26 @@
     "empty": "Wala pang puntong may petsa para sa proyektong ito: walang inanunsyong turnover, idineklarang progreso, signal ng satellite o pagkumpleto sa mga nakolektang source.",
     "limits": "Ang mga petsa ay sa isang pagbasa, inspeksyon o larawan. Ang puwang ay nangangahulugang walang nakolekta, hindi na walang nangyari sa lugar ng konstruksyon."
   },
+  "Completeness": {
+    "title": "Pagkakumpleto ng dossier",
+    "short": "Pagkakumpleto",
+    "intro": "Aling inaasahang patunay ang ibinibigay ng mga nakolektang source para sa proyektong ito, at alin ang kulang. Walang marka: bawat patunay ay nakita o hindi nakita.",
+    "found": "Nakita sa mga nakolektang source",
+    "missing": "Hindi nakita sa mga nakolektang source",
+    "limits": "Ang hindi nakita ay hindi pa nakokolekta, hindi ibig sabihing wala.",
+    "registration": "Rehistro sa ADREC",
+    "progress": "May petsang progreso",
+    "escrow": "Escrow account",
+    "officialLink": "Link sa opisyal na rehistro",
+    "position": "Posisyon at ang katumpakan nito",
+    "parcel": "Lote",
+    "developer": "Rehistradong developer",
+    "typologies": "Mga uri ng tirahan",
+    "floorPlans": "Mga plano ng tirahan",
+    "observedSales": "Mga naitalang benta",
+    "paymentPlan": "Plano ng pagbabayad na may source",
+    "satellite": "Senyales ng satellite"
+  },
   "Schedule": {
     "title": "Simulator ng iskedyul ng bayad",
     "intro": "Ilagay ang presyo at ang plano ng pagbabayad mula sa alok o kontrata ng developer. Walang paunang laman: walang plano o bayarin na may pinagmulan ang platform para sa proyektong ito.",

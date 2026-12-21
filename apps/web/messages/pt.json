@@ -615,6 +615,26 @@
     "empty": "Ainda não há ponto datado para este projeto: as fontes coletadas não trazem entrega anunciada, progresso declarado, sinal de satélite nem conclusão.",
     "limits": "As datas são as de uma leitura, uma inspeção ou uma imagem. Uma lacuna significa que nada foi coletado, não que nada aconteceu na obra."
   },
+  "Completeness": {
+    "title": "Completude do dossiê",
+    "short": "Completude",
+    "intro": "Quais provas esperadas as fontes recolhidas dão para este projeto e quais faltam. Não há nota: cada prova foi encontrada ou não.",
+    "found": "Encontrado nas fontes recolhidas",
+    "missing": "Não encontrado nas fontes recolhidas",
+    "limits": "Não encontrado significa ainda não recolhido, não que não exista.",
+    "registration": "Registo ADREC",
+    "progress": "Avanço datado",
+    "escrow": "Conta escrow",
+    "officialLink": "Ligação ao registo oficial",
+    "position": "Posição e a sua precisão",
+    "parcel": "Parcela",
+    "developer": "Promotor registado",
+    "typologies": "Tipos de habitação",
+    "floorPlans": "Plantas das habitações",
+    "observedSales": "Vendas registadas",
+    "paymentPlan": "Plano de pagamento citado",
+    "satellite": "Sinal de satélite"
+  },
   "Schedule": {
     "title": "Simulador do calendário de pagamentos",
     "intro": "Introduza o preço e o plano de pagamentos da oferta ou do contrato do promotor. Nada vem preenchido: a plataforma não tem plano nem taxas com fonte para este projeto.",

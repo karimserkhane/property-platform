@@ -3,6 +3,8 @@ import type { ReactNode } from "react";
 import { Link } from "@/i18n/navigation";
 import { type ActivityLabels, describedParcels } from "./activity";
 import { CancellationRetentionCard } from "./cancellation-retention";
+import type { CompletenessLabels } from "./completeness";
+import { ProjectCompletenessSection } from "./completeness-section";
 import { ProjectActivitySection } from "./construction-activity";
 import { ProjectCover } from "./cover";
 import {
@@ -57,6 +59,7 @@ export function ProjectDetailView({
   deliveryLabels,
   scheduleLabels,
   timelineLabels,
+  completenessLabels,
   neighbourhood,
 }: {
   project: ProjectDetail;
@@ -69,6 +72,7 @@ export function ProjectDetailView({
   deliveryLabels: DeliveryLabels;
   scheduleLabels: ScheduleLabels;
   timelineLabels: TimelineLabels;
+  completenessLabels: CompletenessLabels;
   neighbourhood?: ReactNode;
 }) {
   const territory = navigation.territories.find(
@@ -106,6 +110,7 @@ export function ProjectDetailView({
   const sections = [
     ["project-overview", labels.overview],
     ["project-timeline", timelineLabels.short],
+    ["project-completeness", completenessLabels.short],
     ...(project.verification
       ? [["project-verification", verificationLabels.title]]
       : []),
@@ -288,6 +293,11 @@ export function ProjectDetailView({
             verificationLabels={verificationLabels}
             activityLabels={activityLabels}
             projectLabels={labels}
+          />
+          <ProjectCompletenessSection
+            detail={project}
+            labels={completenessLabels}
+            sections={new Set(sections.map(([id]) => id))}
           />
           {project.verification && (
             <ProjectVerificationSection
