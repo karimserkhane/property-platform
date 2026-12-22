@@ -178,6 +178,24 @@ La section « Complétude du dossier » de la fiche liste douze preuves attendue
 
 « Non trouvé » veut dire « pas encore collecté », jamais « inexistant ». Une preuve trouvée renvoie à la section de la fiche qui la montre avec sa source. L'historique de livraison du promoteur reste sur sa page, liée depuis l'en-tête de la fiche.
 
+### Source, date et nature de chaque valeur affichée (B12)
+
+Chaque valeur affichée par une fiche doit porter une **source** (lien vers la page, le fichier ou le registre cité), une **date de relevé** (quand nous l'avons lue, collectée ou mesurée) et une **nature** : observé, déclaré ou estimé. La date donnée par la source elle-même est gardée à part et n'est pas exigée : beaucoup de pages n'en donnent pas. `apps/web/src/features/projects/value-provenance.ts` recense ces valeurs à partir de la réponse publiée ; la nature suit une règle fixe par type de valeur, jamais une lecture du texte.
+
+| Valeur affichée | Nature | Date de relevé |
+| --- | --- | --- |
+| Résumé, livraison annoncée, typologies, équipements, médias | déclaré (promoteur ou annonce) | collecte de la source |
+| Total du programme | observé s'il vient du registre (`registered`), sinon déclaré | collecte de la source |
+| Position : parcelle cadastrale, emprise de bâtiment, point d'une autorité | observé | collecte de la source |
+| Position : point d'un courtier, d'un éditeur ou déclaré | déclaré | collecte de la source |
+| Avancement au registre, lectures du registre, achèvement, lien officiel relu | observé | inspection, lecture ou relecture |
+| Annonces de livraison successives | déclaré | dernière lecture de l'annonce |
+| Signal satellite d'une parcelle | estimé (mesure) | date de mesure ; date de l'image comme date de la source |
+| Ventes enregistrées | observé | collecte de la période ; fin de période comme date de la source |
+| Retenue en cas d'annulation | estimé (calculé depuis la règle publiée) | consultation du texte ; publication comme date de la source |
+
+Contrôles : `apps/web/tests/value-provenance.test.mjs` (règles), le parcours navigateur « every value the project sheets show… » de `apps/web/e2e/projects.spec.ts`, qui lit toutes les fiches de l'annuaire et exige **0 valeur sans source, date ou nature** (en CI : les fiches du paquet de démonstration), et `node scripts/smoke-projects.mjs` sur les données réelles, qui affiche les écarts et échoue s'il y en a (`PROPERTY_PLATFORM_PROJECT_SMOKE_PROVENANCE=report` les affiche sans échouer). Une nouvelle valeur affichée sur la fiche doit être ajoutée à ce recensement.
+
 Références techniques : [Django — StreamingHttpResponse](https://docs.djangoproject.com/en/6.1/ref/request-response/#streaminghttpresponse-objects), [HTTP Range](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Range_requests), [R2 — compatibilité S3](https://developers.cloudflare.com/r2/api/s3/api/).
 
 ## 7. Retrouver le code et valider
