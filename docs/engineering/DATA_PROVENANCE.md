@@ -131,6 +131,8 @@ Les prix, avis et documents rejoindront leurs modules propriétaires lorsqu'ils 
 
 Les instants connus sont stockés en UTC avec fuseau. Si une source ne donne qu'un jour, conserver cette précision ; ne pas inventer une heure à minuit. Si son fuseau est inconnu, conserver la valeur brute et cette incertitude avant toute conversion. Les champs optionnels restent nuls lorsqu'ils ne sont pas connus.
 
+Sur les fiches projets, chaque valeur affichée porte une source, une date de relevé et une nature (observé, déclaré ou estimé), selon les règles de [PROJECTS.md](PROJECTS.md#source-date-et-nature-de-chaque-valeur-affichée-b12) ; un contrôle automatisé exige zéro écart (B12).
+
 | Champ ou groupe de champs cible | Signification et règle |
 |---|---|
 | `id`, `created_at`, `updated_at`, `revision` | Identité interne, création/modification chez nous et version pour détecter les écritures concurrentes ; ne prouvent pas la date de la source |

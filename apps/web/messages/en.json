@@ -615,6 +615,26 @@
     "empty": "No dated point for this project yet: the collected sources give no announced handover, declared progress, satellite signal or completion.",
     "limits": "Dates are those of a reading, an inspection or an image. A gap means nothing was collected, not that nothing happened on site."
   },
+  "Completeness": {
+    "title": "Dossier completeness",
+    "short": "Completeness",
+    "intro": "Which expected pieces of evidence the collected sources give for this project, and which are missing. There is no score: each piece is either found or not found.",
+    "found": "Found in the collected sources",
+    "missing": "Not found in the collected sources",
+    "limits": "Not found means not collected yet, not that it does not exist.",
+    "registration": "ADREC registration",
+    "progress": "Dated progress",
+    "escrow": "Escrow account",
+    "officialLink": "Official register link",
+    "position": "Position with its precision",
+    "parcel": "Parcel",
+    "developer": "Registered developer",
+    "typologies": "Home types",
+    "floorPlans": "Floor plans",
+    "observedSales": "Registered sales",
+    "paymentPlan": "Cited payment plan",
+    "satellite": "Satellite signal"
+  },
   "Schedule": {
     "title": "Payment schedule simulator",
     "intro": "Enter the price and the payment plan from the developer's offer or contract. Nothing is filled in for you: the platform has no sourced plan or fee for this project.",

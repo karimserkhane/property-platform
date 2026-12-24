@@ -1,0 +1,33 @@
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px 24px;
+  margin-block: 12px;
+}
+.columns h3 {
+  margin-block: 0 6px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.list li {
+  display: flex;
+  gap: 8px;
+  padding-block: 3px;
+  overflow-wrap: anywhere;
+}
+.list li::before {
+  content: "✓";
+  flex: none;
+  inline-size: 1em;
+  font-weight: 600;
+  color: #2f5d3a;
+}
+.list[data-completeness="missing"] li::before {
+  content: "–";
+  color: #8a3b1f;
+}

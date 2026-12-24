@@ -1,5 +1,9 @@
 import { expect, test } from "@playwright/test";
 import {
+  displayedValues,
+  provenanceGaps,
+} from "../src/features/projects/value-provenance";
+import {
   expectNoHorizontalScroll,
   firstProject,
   projectCards,
@@ -299,4 +303,38 @@ test("sources and licences list every reviewed site, also right to left", async 
     page.getByRole("heading", { level: 1, name: "المصادر والتراخيص" }),
   ).toBeVisible();
   await expectNoHorizontalScroll(page);
+});
+
+test("every value the project sheets show has a source, a date and a nature", async ({
+  page,
+}) => {
+  // B12: read every directory page, then the published sheet of each project.
+  const slugs = new Set<string>();
+  for (let offset = 0; ; offset += 48) {
+    await page.goto(`/en/projects?offset=${offset}`);
+    const hrefs = await projectCards(page).evaluateAll((links) =>
+      links.map((link) => link.getAttribute("href") ?? ""),
+    );
+    const before = slugs.size;
+    for (const href of hrefs)
+      slugs.add(href.split("?")[0].split("#")[0].split("/").pop() ?? "");
+    if (hrefs.length < 48 || slugs.size === before) break;
+  }
+  slugs.delete("");
+  skipWithoutData(!slugs.size, "The local directory lists no project");
+  let shown = 0;
+  const gaps: string[] = [];
+  for (const slug of slugs) {
+    const response = await page.request.get(`/api/atlas/projects/${slug}`);
+    expect(response.status(), slug).toBe(200);
+    const detail = await response.json();
+    shown += displayedValues(detail).length;
+    for (const gap of provenanceGaps(detail))
+      gaps.push(`${slug} ${gap.field}: ${gap.missing.join(", ")}`);
+  }
+  console.log(
+    `Provenance: ${slugs.size} sheets, ${shown} displayed values, ${gaps.length} without source, date or nature`,
+  );
+  expect(shown, "the sheets must show cited values").toBeGreaterThan(0);
+  expect(gaps).toEqual([]);
 });

@@ -615,6 +615,26 @@
     "empty": "Noch kein datierter Punkt für dieses Projekt: Die erfassten Quellen nennen weder eine angekündigte Übergabe noch gemeldeten Fortschritt, ein Satellitensignal oder eine Fertigstellung.",
     "limits": "Die Daten sind die einer Abfrage, einer Inspektion oder eines Bildes. Eine Lücke bedeutet, dass nichts erfasst wurde, nicht, dass auf der Baustelle nichts geschah."
   },
+  "Completeness": {
+    "title": "Vollständigkeit der Akte",
+    "short": "Vollständigkeit",
+    "intro": "Welche erwarteten Nachweise die gesammelten Quellen für dieses Projekt liefern und welche fehlen. Es gibt keine Note: Jeder Nachweis ist gefunden oder nicht gefunden.",
+    "found": "In den gesammelten Quellen gefunden",
+    "missing": "In den gesammelten Quellen nicht gefunden",
+    "limits": "Nicht gefunden heißt noch nicht gesammelt, nicht nicht vorhanden.",
+    "registration": "ADREC-Registrierung",
+    "progress": "Datierter Baufortschritt",
+    "escrow": "Treuhandkonto",
+    "officialLink": "Link zum amtlichen Register",
+    "position": "Position mit ihrer Genauigkeit",
+    "parcel": "Parzelle",
+    "developer": "Registrierter Bauträger",
+    "typologies": "Wohnungstypen",
+    "floorPlans": "Grundrisse",
+    "observedSales": "Registrierte Verkäufe",
+    "paymentPlan": "Zahlungsplan mit Quelle",
+    "satellite": "Satellitensignal"
+  },
   "Schedule": {
     "title": "Zahlungsplan-Simulator",
     "intro": "Geben Sie den Preis und den Zahlungsplan aus dem Angebot oder Vertrag des Bauträgers ein. Nichts ist vorausgefüllt: Die Plattform hat für dieses Projekt keinen belegten Plan und keine belegten Gebühren.",

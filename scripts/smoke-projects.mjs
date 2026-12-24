@@ -8,6 +8,7 @@ import {
   projectEvidenceSources,
   projectMedia,
 } from "../apps/web/src/features/projects/presentation.ts";
+import { provenanceGaps } from "../apps/web/src/features/projects/value-provenance.ts";
 import { getDirection, locales } from "../apps/web/src/i18n/locales.ts";
 
 // Opt-in integration checks against the compiled web and its real, imported API.
@@ -119,6 +120,20 @@ await bounded(projects, async (project) => {
     console.log(`API: ${loaded}/${projects.length} projects checked`);
 });
 console.log(`API: ${projects.length} project contracts checked`);
+
+// B12: every displayed value carries a source, a date of reading and a nature.
+// PROPERTY_PLATFORM_PROJECT_SMOKE_PROVENANCE=report prints the gaps without failing.
+const provenance = [...details].flatMap(([slug, detail]) =>
+  provenanceGaps(detail).map(
+    (gap) => `${slug} ${gap.field}: ${gap.missing.join(", ")}`,
+  ),
+);
+console.log(
+  `Provenance: ${provenance.length} displayed values without source, date or nature`,
+);
+for (const line of provenance.slice(0, 50)) console.log(`  ${line}`);
+if (process.env.PROPERTY_PLATFORM_PROJECT_SMOKE_PROVENANCE !== "report")
+  assert.equal(provenance.length, 0, "Displayed values without provenance");
 
 let checked = 0;
 for (const locale of selectedLocales) {
